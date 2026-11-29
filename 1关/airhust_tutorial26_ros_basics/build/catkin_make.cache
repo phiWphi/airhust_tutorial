@@ -1,0 +1,2 @@
+drone_bringup:template
+-DCATKIN_DEVEL_PREFIX=/home/airhust/airhust_tutorial2026_ws/1关/airhust_tutorial26_ros_basics/devel -DCMAKE_INSTALL_PREFIX=/home/airhust/airhust_tutorial2026_ws/1关/airhust_tutorial26_ros_basics/install -G Unix Makefiles

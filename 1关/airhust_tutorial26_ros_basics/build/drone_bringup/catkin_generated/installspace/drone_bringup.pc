@@ -1,0 +1,8 @@
+prefix=/home/airhust/airhust_tutorial2026_ws/1关/airhust_tutorial26_ros_basics/install
+
+Name: drone_bringup
+Description: Description of drone_bringup
+Version: 0.1.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: roscpp geometry_msgs std_msgs

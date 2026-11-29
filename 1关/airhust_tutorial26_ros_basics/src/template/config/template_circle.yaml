@@ -1,0 +1,5 @@
+err_max: 0.15
+if_debug: 1
+
+radius: 2.0
+v_angular: 0.5
