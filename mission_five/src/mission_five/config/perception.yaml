@@ -1,0 +1,15 @@
+# 柱子感知节点私有参数（加载到 /pillar_perception/ 命名空间）
+input_type: scan            # scan: 用 LaserScan；cloud: 用 PointCloud2
+scan_topic: /laser/scan
+cloud_topic: /cloud_registered
+pub_topic: /obstacle_pillars
+
+# 分组参数：连续多少个有效 bin 才算一根柱子、最远看多远
+min_points: 3
+max_range: 5.0
+
+# 墙过滤：连续这么多度都有点 => 墙，不输出（柱子 0.2 m 粗，1 m 外约 11°）
+wall_span_deg: 45
+
+# true: 输出世界系坐标（需要 /mavros/local_position/odom）；false: 输出传感器系
+world_frame: true

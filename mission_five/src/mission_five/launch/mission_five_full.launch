@@ -1,0 +1,25 @@
+<launch>
+  <!-- 关5 一键启动：仿真 + 感知 + 避障 + 主控（视觉/状态机在 mission_control.py 里）
+
+       用法：
+         roslaunch mission_five mission_five_full.launch            # 无界面，全自动
+         roslaunch mission_five mission_five_full.launch gui:=true  # 带 Gazebo 界面
+         roslaunch mission_five mission_five_full.launch start_control:=false  # 只起仿真/感知/避障
+
+       默认等 25 s 再拉起主控（PX4 + MAVROS + 场景生成需要时间），可用 mission_delay 调整。
+  -->
+  <arg name="gui" default="false"/>
+  <arg name="mission_delay" default="25"/>
+  <arg name="start_control" default="true"/>
+
+  <!-- 1) 仿真（mission.world + PX4 + MAVROS + 随机场景）+ 雷达感知 + 避障 -->
+  <include file="$(find mission_five)/launch/mission_five.launch">
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+
+  <!-- 2) 主控：起飞 → 走廊避障 → 二维码 → 三块 logo 板识别 → 降落 -->
+  <node if="$(arg start_control)" pkg="mission_five" type="mission_demo.py"
+        name="mission_control" output="screen" respawn="false">
+    <env name="MISSION_DELAY" value="$(arg mission_delay)"/>
+  </node>
+</launch>

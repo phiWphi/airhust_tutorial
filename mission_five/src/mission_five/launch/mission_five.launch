@@ -1,0 +1,24 @@
+<launch>
+  <!-- 关5 联调入口：仿真 + 感知 + 避障
+       $(find mission_five) 和 $(find airhust_complete_mission) 都是包内相对路径，不写死 /home/xxx -->
+
+  <arg name="gui" default="false"/>
+  <!-- 带 2D 雷达的机体模型：不传则用原来的 iris_down_cam（没有雷达） -->
+  <arg name="sdf" default="$(find mission_five)/models/iris_mission/model.sdf"/>
+
+  <!-- 1) 起仿真（mission.world + PX4 + MAVROS + 随机场景） -->
+  <include file="$(find airhust_complete_mission)/launch/mission.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="sdf" value="$(arg sdf)"/>
+  </include>
+
+  <!-- 2) 障碍物感知：/laser/scan -> /obstacle_pillars -->
+  <node pkg="mission_five" type="pillar_perception" name="pillar_perception" output="screen">
+    <rosparam command="load" file="$(find mission_five)/config/perception.yaml"/>
+  </node>
+
+  <!-- 3) 避障：/laser/scan -> /mission/avoid_velocity + /mission/avoid_active -->
+  <node pkg="mission_five" type="avoidance_node" name="avoidance_node" output="screen">
+    <rosparam command="load" file="$(find mission_five)/config/avoidance.yaml"/>
+  </node>
+</launch>

@@ -1,0 +1,32 @@
+# 避障节点私有参数（加载到 /avoidance_node/ 命名空间）
+input_type: scan            # scan: 用 /laser/scan；cloud: 用 /cloud_registered
+scan_topic: /laser/scan
+cloud_topic: /cloud_registered
+rate: 20.0
+
+# 手动开关：起飞时为 false 更安全；主控在走廊段用 /mission/avoid_enable 打开
+enabled: false
+
+# 墙体过滤：连续这么多度都有点 => 当成墙，不参与避障（柱子 0.2 m 粗，1 m 外约 11°）
+wall_span_deg: 45
+
+# 期望航点默认值（运行中由主控通过 /mission/avoid_target 覆盖）
+target_x: 0.0
+target_y: 0.0
+
+# 算法参数：数值含义见 avoidance_core.h
+R_outside: 1.6
+R_inside: 0.8
+p_xy: 0.5
+p_R: 0.6
+p_r: 1.2
+vel_track_max: 0.25
+vel_collision_max: 0.30
+vel_sp_max: 0.30
+
+# 搜索扇区与切片
+range_min: 0
+range_max: 359
+z_band: 0.30
+min_obstacle_range: 0.15
+max_obstacle_range: 8.0
