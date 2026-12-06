@@ -206,10 +206,9 @@ def recognize_qrcode(frame):
         for text, point in zip(texts, points):
             if text:
                 return text
-    if not results:
-        text, quad, _ = detector.detectAndDecode(gray)
-        if text and quad is not None:
-            return text
+    text, quad, _ = detector.detectAndDecode(gray)
+    if text and quad is not None:
+        return text
     return None
 
 def scan_qrcode(drone, cam):
@@ -279,11 +278,10 @@ def main():
     drone.set_offboard()
     drone.arm()
     drone.fly_to(0.0, 0.0, FLIGHT_HEIGHT)
-    #drone.hover(3.0)          # 起飞得分项：1.2 m 稳定悬停 3 s
+    drone.hover(3.0)          
     drone.fly_to(0.0, 2.5, FLIGHT_HEIGHT)
     # ---- 走廊段：手动开避障 ----
     set_avoid(True)
-    
     drone.fly_to(7.0, 2.5, FLIGHT_HEIGHT)
     set_avoid(False)        
     # ----------------------------
